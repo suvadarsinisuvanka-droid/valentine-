@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Will You Be My Valentine?</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ffd6e8, #ffe6f2);
+      font-family: "Arial", sans-serif;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+      text-align: center;
+      max-width: 360px;
+    }
+
+    h1 {
+      color: #e91e63;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #555;
+      font-size: 16px;
+    }
+
+    img {
+      width: 100%;
+      border-radius: 15px;
+      margin: 20px 0;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    button {
+      border: none;
+      padding: 12px 24px;
+      font-size: 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .yes {
+      background: #4caf50;
+      color: white;
+    }
+
+    .no {
+      background: #f44336;
+      color: white;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>💖lishu💖</h1>
+    <p>Will you be my Valentine?</p>
+
+    <img
+      src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif"
+      alt="Cute Love GIF"
+    />
+
+    <div class="buttons">
+      <button class="yes" onclick="yesClicked()">Yes 💘</button>
+      <button class="no" onclick="noClicked()">No 💔</button>
+    </div>
+  </div>
+
+  <script>
+    const noMessages = [
+      "Are you sure? 😢",
+      "Really sure?? 🥺",
+      "Please think again 💔",
+      "I’ll be very sad 😭",
+      "Very very sad 😭😭",
+      "Okay… last chance 😔",
+      "You’re breaking my heart 💔"
+    ];
+
+    let noIndex = 0;
+
+    function noClicked() {
+      const noBtn = document.querySelector(".no");
+      const yesBtn = document.querySelector(".yes");
+
+      noBtn.textContent = noMessages[noIndex % noMessages.length];
+      noIndex++;
+
+      const yesSize = window.getComputedStyle(yesBtn).fontSize;
+      yesBtn.style.fontSize = parseFloat(yesSize) * 1.3 + "px";
+    }
+
+    function yesClicked() {
+      document.body.innerHTML = `
+        <div style="
+          height:100vh;
+          display:flex;
+          align-items:center;
+          justify-content:center;
+          background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+          font-family:Arial;
+          text-align:center;
+          color:white;
+          padding:20px;
+        ">
+          <div>
+            <h1 style="font-size:3em;">YAYYYY!!! 🎉💖</h1>
+            <p style="font-size:1.5em;">You just made me the happiest person 🥰</p>
+            <img 
+              src="https://media.giphy.com/media/l4FGuhL4U2WyjdkaY/giphy.gif" 
+              style="max-width:300px;border-radius:20px;margin-top:20px;"
+            />
+          </div>
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>
